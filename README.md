@@ -1,6 +1,6 @@
 # SplitBill
 
-A small service that tells a group who pays whom after dinner. This starter runs. The settlement is wrong.
+A small service that tells a group who pays whom after dinner. It follows the settlement rules in [SPEC.md](SPEC.md).
 
 You are going to repair it with VS Code, Cursor, or Claude Code. You do not need a Logitech account or an MX Keypad. The instructor uses a keypad. You use the keyboard.
 
@@ -35,6 +35,13 @@ In PowerShell:
 .\.venv\Scripts\Activate.ps1
 ```
 
+If PowerShell blocks the script, allow it for only the current terminal process:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
 In Git Bash or macOS/Linux Terminal:
 
 ```bash
@@ -43,7 +50,21 @@ source .venv/bin/activate
 
 This worked when the start of the line shows `(.venv)`. After that, `python` works on every laptop.
 
-Each new terminal window starts with the toolbox off. During the session when you open Terminal or Git Bash, go into `splitbill-messy`, and run that activate line again before any `python` or `pytest` command.
+Before continuing, confirm you are in the project folder that contains `requirements.txt`, `app`, and `tests`.
+Do not enter a second folder named `splitbill-messy`. In PowerShell, use:
+
+```powershell
+Get-Location
+Test-Path .\requirements.txt
+```
+
+`Test-Path` must print `True`. If it prints `False`, return to the project root:
+
+```powershell
+cd ..
+```
+
+Each new terminal window starts with the toolbox off. Go into the project folder and run the activation command for your terminal before any `python` or `pytest` command.
 
 Install the pieces the program needs. This can take a few minutes.
 
@@ -52,8 +73,10 @@ python -m pip install -r requirements.txt
 ```
 
 This worked when the terminal is waiting again and the last lines are free of an error.
+The `python -m` form ensures packages are installed into the active virtual environment.
 
 The website address of your fork looks like `https://github.com/` plus your username plus `/splitbill-messy`. Write it down. You will paste it on the scoring platform.
+
 
 ## See the wrong dinner bill
 
@@ -65,7 +88,7 @@ Run:
 python -m app.demo
 ```
 
-The program prints a settlement. The amounts will differ from ₹34.00 and ₹33.00. That wrong answer is what you are here to see.
+The program prints the settlement. Dev should owe Asha ₹34.00, and Rhea should owe Asha ₹33.00.
 
 A **test** is a small check the computer runs by itself. Run the checks that ship with the starter:
 
@@ -73,7 +96,7 @@ A **test** is a small check the computer runs by itself. Run the checks that shi
 python -m pytest
 ```
 
-This worked when the last line includes `2 passed`. The checks pass while the settlement is wrong. The checks are too weak to notice. On Saturday you will add stronger ones. Leave the code as it is tonight.
+The tests cover the settlement example and the validation rules in [SPEC.md](SPEC.md). They should all pass.
 
 ## Read the rules once
 

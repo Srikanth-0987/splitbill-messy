@@ -22,14 +22,27 @@ You do not bring an MX Keypad. You do not need a Logitech account.
 
 The starter is public: `akhilmadhumenon/splitbill-messy`.
 
-On Windows, run this in Git Bash. If `python` is not found, use `python3` for the virtualenv line.
+On Windows, use PowerShell or Git Bash. If `python` is not found, use `python3` for the virtualenv line.
 
 ```bash
 gh repo fork akhilmadhumenon/splitbill-messy --clone
 cd splitbill-messy
 python -m venv .venv
-source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+Activate the virtual environment:
+
+PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Git Bash:
+
+```bash
+source .venv/bin/activate
 ```
 
 Install this at home. The room network is a bad time to discover pip. If these words are new, follow [STARTER.md](../STARTER.md) first.

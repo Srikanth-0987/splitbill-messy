@@ -1,8 +1,8 @@
-import os
+from app.config import currency_label
 
 
-def format_summary(group_name, transfers):
-    currency = os.getenv("CURRENCY", "Rs")
+def format_summary(group_name, transfers, currency=None):
+    currency = currency or currency_label()
     if not transfers:
         return group_name + " is settled"
     bits = [group_name]

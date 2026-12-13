@@ -2,7 +2,7 @@
 
 The lines below are the ones you type. Install steps are in [STARTER.md](STARTER.md).
 
-On Windows, use Git Bash. If `python` is not found, use `python3` for the virtualenv line only. After the toolbox is on, `python` and `pytest` work.
+On Windows, you can use PowerShell or Git Bash. If `python` is not found, use `python3` for the virtualenv line only. After the toolbox is on, `python` and `pytest` work.
 
 Run every block from the `splitbill-messy` folder, except the first one.
 
@@ -12,8 +12,24 @@ Run every block from the `splitbill-messy` folder, except the first one.
 gh repo fork akhilmadhumenon/splitbill-messy --clone
 cd splitbill-messy
 python -m venv .venv
+```
+
+Activate the virtual environment based on your terminal:
+
+```powershell
+# PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# Git Bash or macOS/Linux Terminal
 source .venv/bin/activate
-pip install -r requirements.txt
+```
+
+Install dependencies after activation:
+
+```powershell
+python -m pip install -r requirements.txt
 ```
 
 This worked when the start of the line shows `(.venv)` and the install finishes without an error.
@@ -25,10 +41,14 @@ Your fork address is `https://github.com/` plus your username plus `/splitbill-m
 ```bash
 source .venv/bin/activate
 python -m app.demo
-pytest
+python -m pytest
 ```
 
-This worked when the demo prints a settlement, and the last line of `pytest` includes `2 passed`. The amounts will not be Dev ₹34.00 and Rhea ₹33.00. That is the bug.
+If `pytest` is not recognized, use `python -m pytest` instead. On Windows, make sure the `(.venv)` prefix is visible and that the command is run from the folder containing `requirements.txt`.
+
+PowerShell users should run `.\.venv\Scripts\Activate.ps1` before these commands instead.
+
+This worked when the demo prints Dev owing ₹34.00 and Rhea owing ₹33.00, and the tests pass.
 
 ## 3. A new terminal
 
@@ -38,6 +58,8 @@ Each new Terminal or Git Bash window starts with the toolbox off. Before `python
 cd splitbill-messy
 source .venv/bin/activate
 ```
+
+PowerShell users should run `cd splitbill-messy` followed by `.\.venv\Scripts\Activate.ps1`.
 
 ## 4. Map the code
 
