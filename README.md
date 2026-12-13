@@ -17,7 +17,7 @@ cd splitbill-messy
 
 `cd` means "go into this folder." The folder is named `splitbill-messy`, in the place the terminal was already sitting, usually your home folder.
 
-On Windows, run this in Git Bash, which is installed with Git. If `python` is not found, use `python3` for the virtualenv line.
+On Windows, use PowerShell or Git Bash. If `python` is not found, use `python3` for the virtualenv line.
 
 A **virtual environment** is a private toolbox for this one project. Create it with your Python command:
 
@@ -27,7 +27,15 @@ python -m venv .venv
 
 If your Python command was `python3`, type `python3` instead of `python` in that line.
 
-Turn the toolbox on. This line is the same in Terminal and in Git Bash:
+Turn the toolbox on using the command for your terminal.
+
+In PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+In Git Bash or macOS/Linux Terminal:
 
 ```bash
 source .venv/bin/activate
@@ -40,7 +48,7 @@ Each new terminal window starts with the toolbox off. During the session when yo
 Install the pieces the program needs. This can take a few minutes.
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 This worked when the terminal is waiting again and the last lines are free of an error.
@@ -62,7 +70,7 @@ The program prints a settlement. The amounts will differ from ₹34.00 and ₹33
 A **test** is a small check the computer runs by itself. Run the checks that ship with the starter:
 
 ```bash
-pytest
+python -m pytest
 ```
 
 This worked when the last line includes `2 passed`. The checks pass while the settlement is wrong. The checks are too weak to notice. On Saturday you will add stronger ones. Leave the code as it is tonight.

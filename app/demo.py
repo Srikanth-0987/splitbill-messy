@@ -1,4 +1,5 @@
 import os
+import sys
 import tempfile
 
 from fastapi.testclient import TestClient
@@ -7,6 +8,7 @@ from app.main import create_app
 
 
 def main() -> None:
+    sys.stdout.reconfigure(encoding="utf-8")
     handle = tempfile.NamedTemporaryFile(prefix="splitbill-", suffix=".db", delete=False)
     handle.close()
     os.environ["SPLITBILL_DB"] = handle.name
